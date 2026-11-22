@@ -1,3 +1,4 @@
+# Seed-data changesets for reference catalogs, access control, global configuration, and notifications.
 databaseChangeLog:
   - changeSet:
       id: 001-insert-event-category
@@ -5,11 +6,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial event_category catalog records
       changes:
+        # Seeds the event category reference catalog.
         - sqlFile:
             path: 001_insert_event_category.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.event_category introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/001_delete_event_category.sql
             relativeToChangelogFile: true
@@ -20,11 +23,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial severity catalog records
       changes:
+        # Seeds severity reference records and their priority values.
         - sqlFile:
             path: 002_insert_severity.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.severity introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/002_delete_severity.sql
             relativeToChangelogFile: true
@@ -35,11 +40,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial media_type catalog records
       changes:
+        # Seeds supported evidence media types.
         - sqlFile:
             path: 003_insert_media_type.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.media_type introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/003_delete_media_type.sql
             relativeToChangelogFile: true
@@ -50,11 +57,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial sound_pattern catalog records
       changes:
+        # Seeds device alert sound pattern definitions.
         - sqlFile:
             path: 004_insert_sound_pattern.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.sound_pattern introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/004_delete_sound_pattern.sql
             relativeToChangelogFile: true
@@ -65,11 +74,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial event_type catalog records
       changes:
+        # Seeds event types with their category, default severity, sound pattern, and threshold settings.
         - sqlFile:
             path: 005_insert_event_type.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.event_type introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/005_delete_event_type.sql
             relativeToChangelogFile: true
@@ -80,11 +91,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial status_category catalog records
       changes:
+        # Seeds lifecycle status categories and their ordering metadata.
         - sqlFile:
             path: 006_insert_status_category.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.status_category introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/006_delete_status_category.sql
             relativeToChangelogFile: true
@@ -95,11 +108,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial status catalog records
       changes:
+        # Seeds entity lifecycle statuses and their initial or terminal markers.
         - sqlFile:
             path: 007_insert_status.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.status introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/007_delete_status.sql
             relativeToChangelogFile: true
@@ -111,11 +126,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,parameterization"
       comment: Seeds initial status_transition catalog records
       changes:
+        # Seeds the permitted lifecycle status transitions.
         - sqlFile:
             path: 008_insert_status_transition.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.status_transition introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/008_delete_status_transition.sql
             relativeToChangelogFile: true
@@ -126,11 +143,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,security"
       comment: Seeds initial security roles
       changes:
+        # Seeds the security roles available for authorization.
         - sqlFile:
             path: 009_insert_security_roles.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from security.role introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/009_delete_security_roles.sql
             relativeToChangelogFile: true
@@ -141,11 +160,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,security"
       comment: Seeds initial security modules
       changes:
+        # Seeds the security modules used to group permissions.
         - sqlFile:
             path: 010_insert_security_modules.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from security.module introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/010_delete_security_modules.sql
             relativeToChangelogFile: true
@@ -157,11 +178,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,security"
       comment: Seeds initial security features
       changes:
+        # Seeds or synchronizes permission features within their security modules.
         - sqlFile:
             path: 011_insert_security_features.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from security.feature introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/011_delete_security_features.sql
             relativeToChangelogFile: true
@@ -173,11 +196,13 @@ databaseChangeLog:
       labels: "BD-01,dml,inserts,security"
       comment: Seeds initial security role_feature assignments
       changes:
+        # Synchronizes role-to-feature grants for administrator and user roles, including obsolete user grants.
         - sqlFile:
             path: 012_insert_security_role_feature.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from security.role_feature introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/012_delete_security_role_feature.sql
             relativeToChangelogFile: true
@@ -188,11 +213,13 @@ databaseChangeLog:
       labels: "ADR-011,dml,inserts,parameterization"
       comment: Seeds parameterization.global_config singleton row (1, 1) for ADR-011
       changes:
+        # Creates the singleton global configuration row when it is not already present.
         - sqlFile:
             path: 013_insert_global_config_seed.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from parameterization.global_config introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/013_delete_global_config_seed.sql
             relativeToChangelogFile: true
@@ -203,11 +230,13 @@ databaseChangeLog:
       labels: "HU-API-009,dml,inserts,monitoring"
       comment: Seeds monitoring.notification_template push/in_app for critical events (AC-002)
       changes:
+        # Seeds push and in-app notification templates for critical events.
         - sqlFile:
             path: 014_insert_notification_templates.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes seed records from monitoring.notification_template introduced by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/02_dml/00_inserts/014_delete_notification_templates.sql
             relativeToChangelogFile: true

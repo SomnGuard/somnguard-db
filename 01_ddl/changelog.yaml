@@ -1,3 +1,4 @@
+# DDL entry point that assembles schema, table, constraint, view, and index changesets.
 databaseChangeLog:
   - include:
       file: 00_extensions/0000changelog.yaml

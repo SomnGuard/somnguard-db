@@ -1,32 +1,31 @@
 #!/usr/bin/env bash
 # scripts/verify-rollback.sh
 #
-# Verifica que:
-#   1. Liquibase valide el changelog.
-#   2. Todos los changesets puedan aplicarse.
-#   3. Todos los changesets aplicados puedan revertirse.
-#   4. Todos puedan volver a aplicarse después del rollback.
+# Verifies the complete Liquibase migration lifecycle:
+#   1. The changelog passes validation.
+#   2. Every changeset can be applied.
+#   3. Every applied changeset can be rolled back.
+#   4. The changesets can be applied again after rollback.
 #
-# Requiere:
-#   - Docker
-#   - Docker Compose v2
-#   - servicio "postgres"
-#   - servicio "liquibase"
+# Requires Docker, Docker Compose v2, and the postgres and liquibase services.
 #
-# No utiliza el .env real.
+# Uses a temporary environment file instead of the real .env file.
 
 set -Eeuo pipefail
 
+# Give this verification run an isolated Compose project and health-check deadline.
 PORT="${PORT:-54333}"
 PROJECT="somnguard-rollback-test-${BASHPID:-$$}-$(date +%s)"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-90}"
 
+# Resolve the repository root and keep temporary configuration and evidence with the run.
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 TMP_ENV="$(mktemp)"
 EVIDENCE_LOG="$REPO_ROOT/rollback-evidence.log"
 
+# Use dedicated test credentials so all Liquibase operations target the temporary database.
 TEST_DB="somnguard_test"
 TEST_USER="somnguard_test_user"
 TEST_PASS="Tst_$(cat /proc/sys/kernel/random/uuid 2>/dev/null | cut -c1-12 || echo "rollback")!"
@@ -40,6 +39,7 @@ COMPOSE_PROJECT_NAME=$PROJECT
 DATABASE_NETWORK=$PROJECT
 EOF
 
+# Run Docker Compose with this verification run's isolated environment and project name.
 compose() {
   docker compose \
     --env-file "$TMP_ENV" \
@@ -47,6 +47,7 @@ compose() {
     "$@"
 }
 
+# Remove temporary containers and files, then return the verification result.
 cleanup() {
   local rc=$?
 
@@ -67,6 +68,7 @@ cleanup() {
   exit "$rc"
 }
 
+# Ensure temporary resources are removed on both success and failure.
 trap cleanup EXIT
 
 echo "# Rollback evidence - $(date -Is)" > "$EVIDENCE_LOG"
@@ -79,7 +81,7 @@ echo "Project : $PROJECT"
 echo "Port    : $PORT"
 
 # -------------------------------------------------------------------
-# 1. Validar herramientas
+# 1. Check required tools
 # -------------------------------------------------------------------
 
 echo
@@ -89,7 +91,7 @@ docker --version
 docker compose version
 
 # -------------------------------------------------------------------
-# 2. Construir Liquibase
+# 2. Build the Liquibase runner
 # -------------------------------------------------------------------
 
 echo
@@ -98,7 +100,7 @@ echo "=== 2. Build Liquibase ==="
 compose build liquibase
 
 # -------------------------------------------------------------------
-# 3. Levantar PostgreSQL
+# 3. Start PostgreSQL
 # -------------------------------------------------------------------
 
 echo
@@ -110,6 +112,7 @@ echo "Esperando PostgreSQL healthy..."
 
 deadline=$(( $(date +%s) + HEALTH_TIMEOUT ))
 
+# Poll container health until PostgreSQL is ready or the configured deadline expires.
 while true; do
   if [[ "$(date +%s)" -ge "$deadline" ]]; then
     echo "[FAIL] PostgreSQL no estuvo healthy dentro de ${HEALTH_TIMEOUT}s."
@@ -140,7 +143,7 @@ done
 echo "[OK] PostgreSQL healthy."
 
 # -------------------------------------------------------------------
-# 4. Liquibase validate
+# 4. Validate the Liquibase changelog
 # -------------------------------------------------------------------
 
 echo
@@ -152,7 +155,7 @@ compose run --rm liquibase validate \
 echo "[OK] validate"
 
 # -------------------------------------------------------------------
-# 5. Aplicar TODOS los changesets
+# 5. Apply all changesets
 # -------------------------------------------------------------------
 
 echo
@@ -164,7 +167,7 @@ compose run --rm liquibase update \
 echo "[OK] update"
 
 # -------------------------------------------------------------------
-# 6. Contar changesets desplegados
+# 6. Count the deployed changesets
 # -------------------------------------------------------------------
 
 echo
@@ -194,7 +197,7 @@ if [[ "$COUNT_BEFORE" -eq 0 ]]; then
 fi
 
 # -------------------------------------------------------------------
-# 7. Revisar history
+# 7. Review migration history
 # -------------------------------------------------------------------
 
 echo
@@ -204,7 +207,7 @@ compose run --rm liquibase history \
   2>&1 | tee -a "$EVIDENCE_LOG"
 
 # -------------------------------------------------------------------
-# 8. Preview rollback
+# 8. Preview the rollback SQL
 # -------------------------------------------------------------------
 
 echo
@@ -216,7 +219,7 @@ compose run --rm liquibase rollback-count-sql "$COUNT_BEFORE" \
 echo "[OK] rollback-count-sql"
 
 # -------------------------------------------------------------------
-# 9. Ejecutar rollback de TODOS los changesets
+# 9. Roll back all changesets
 # -------------------------------------------------------------------
 
 echo
@@ -228,7 +231,7 @@ compose run --rm liquibase rollback-count "$COUNT_BEFORE" \
 echo "[OK] rollback"
 
 # -------------------------------------------------------------------
-# 10. Comprobar que ya no quedan changesets desplegados
+# 10. Confirm that no changesets remain deployed
 # -------------------------------------------------------------------
 
 echo
@@ -257,7 +260,7 @@ fi
 echo "[OK] Todos los changesets fueron revertidos."
 
 # -------------------------------------------------------------------
-# 11. Re-aplicar TODO
+# 11. Re-apply all changesets
 # -------------------------------------------------------------------
 
 echo
@@ -269,7 +272,7 @@ compose run --rm liquibase update \
 echo "[OK] Re-update"
 
 # -------------------------------------------------------------------
-# 12. Verificar mismo número de changesets
+# 12. Confirm that re-application restored the changeset count
 # -------------------------------------------------------------------
 
 echo
@@ -298,7 +301,7 @@ fi
 echo "[OK] Todos los changesets pudieron reaplicarse."
 
 # -------------------------------------------------------------------
-# 13. Estado final
+# 13. Report the final migration status
 # -------------------------------------------------------------------
 
 echo
@@ -308,6 +311,7 @@ compose run --rm liquibase status --verbose \
   2>&1 | tee -a "$EVIDENCE_LOG"
 
 echo
+# Confirm that the re-applied changelog still passes validation.
 echo "=== 14. liquibase validate final ==="
 
 compose run --rm liquibase validate \

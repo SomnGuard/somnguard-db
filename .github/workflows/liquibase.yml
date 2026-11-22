@@ -1,5 +1,7 @@
+# Validates migrations, exercises rollback and re-apply, and verifies database backup restoration.
 name: Liquibase Validation
 
+# Run database checks for development branch pushes and pull requests.
 on:
   push:
     branches:
@@ -8,24 +10,29 @@ on:
       - develop
   pull_request:
 
+# Keep migration lifecycle and backup restoration checks in one CI job.
 jobs:
   liquibase-validate:
     name: Liquibase validation + rollback
     runs-on: ubuntu-latest
 
     steps:
+      # Fetch the repository content used by the verification scripts.
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Confirm that the Docker tooling required by the isolated database jobs is available.
       - name: Validate Docker
         run: |
           docker --version
           docker compose version
 
+      # Apply every changeset, roll it back, and apply it again against a temporary database.
       - name: Liquibase validation and rollback verification
         run: |
           bash scripts/verify-rollback.sh
 
+      # Exercise backup creation and restore using an isolated test database.
       - name: Backup and isolated restore verification
         run: |
           bash scripts/verify-backup-restore.sh

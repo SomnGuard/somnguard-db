@@ -1,3 +1,4 @@
+# Rollback entry point organized by the database change area being reversed.
 databaseChangeLog:
   - include:
       file: ../01_ddl/01_schemas/0000changelog.yaml

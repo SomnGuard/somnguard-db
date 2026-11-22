@@ -1,8 +1,11 @@
+# Exclude repository metadata and CI workflow files from the build context.
 .git
 .github
+# Keep local credentials out of the image while allowing the checked-in example file.
 .env
 .env.*
 !.env.example
+# Avoid copying database backups, logs, and temporary artifacts into the image.
 backups
 *.log
 *.tmp

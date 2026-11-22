@@ -1,3 +1,4 @@
+# View definition area for derived database read models.
 databaseChangeLog:
   # No regular views currently; materialized views in 06_materialized_views
   # Placeholder for future views if needed

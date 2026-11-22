@@ -1,7 +1,10 @@
+# Defines the local PostgreSQL database and the on-demand Liquibase migration runner.
 name: ${COMPOSE_PROJECT_NAME:-somnguard-db}
 
+# Services share a database network so the runner can connect to PostgreSQL by service name.
 services:
 
+  # Persistent PostgreSQL service with a readiness check for dependent migration runs.
   postgres:
     image: postgres:16.15-alpine3.24
     restart: unless-stopped
@@ -32,6 +35,7 @@ services:
       timeout: 5s
       retries: 10
 
+  # One-shot Liquibase service; its command, connection, and contexts come from the environment.
   liquibase:
     build: .
     image: somnguard-liquibase:4.33.0
@@ -53,8 +57,10 @@ services:
     restart: "no"
 
 volumes:
+  # Keeps PostgreSQL data when its container is replaced.
   postgres_data:
 
 networks:
+  # Shared bridge network with a configurable name for application integration.
   database:
     name: ${DATABASE_NETWORK:-somnguard-backend}

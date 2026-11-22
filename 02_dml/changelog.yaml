@@ -1,3 +1,4 @@
+# DML entry point that groups seed, update, delete, upsert, and patch changesets.
 databaseChangeLog:
   - include:
       file: 00_inserts/0000changelog.yaml

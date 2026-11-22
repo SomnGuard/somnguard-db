@@ -1,3 +1,4 @@
+# DCL entry point for database roles, grants, and row-level policies.
 databaseChangeLog:
   - include:
       file: 00_roles/0000changelog.yaml

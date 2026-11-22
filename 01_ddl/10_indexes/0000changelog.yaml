@@ -1,3 +1,4 @@
+# Shared index changesets for domain lookups and analytics access paths.
 databaseChangeLog:
   - changeSet:
       id: 001-create-security-indexes
@@ -5,11 +6,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,indexes,security"
       comment: Creates indexes for security schema
       changes:
+        # Adds lookup indexes for security relationships, authentication records, and active accounts.
         - sqlFile:
             path: 001_create_security_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/001_drop_security_indexes.sql
             relativeToChangelogFile: true
@@ -20,11 +23,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,indexes,parameterization"
       comment: Creates indexes for parameterization schema
       changes:
+        # Adds lookup indexes for event definitions, lifecycle states, and active reference catalog entries.
         - sqlFile:
             path: 002_create_parameterization_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/002_drop_parameterization_indexes.sql
             relativeToChangelogFile: true
@@ -35,11 +40,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,indexes,device-management"
       comment: Creates indexes for device_management schema
       changes:
+        # Adds lookup indexes for device assignments, configuration history, and device status and heartbeat queries.
         - sqlFile:
             path: 003_create_device_management_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/003_drop_device_management_indexes.sql
             relativeToChangelogFile: true
@@ -50,11 +57,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,indexes,telemetry-service"
       comment: Creates indexes for telemetry_service schema
       changes:
+        # Adds lookup indexes for telemetry events, evidence, alerts, and common event timelines.
         - sqlFile:
             path: 004_create_telemetry_service_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/004_drop_telemetry_service_indexes.sql
             relativeToChangelogFile: true
@@ -65,11 +74,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,indexes,monitoring"
       comment: Creates indexes for monitoring schema
       changes:
+        # Adds lookup indexes for notification ownership, related alerts, and active notification status.
         - sqlFile:
             path: 005_create_monitoring_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/005_drop_monitoring_indexes.sql
             relativeToChangelogFile: true
@@ -80,11 +91,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,indexes,analytics"
       comment: Creates indexes for analytics schema (materialized views)
       changes:
+        # Adds date, device, user, event type, and severity lookup indexes for analytics views.
         - sqlFile:
             path: 006_create_analytics_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/006_drop_analytics_indexes.sql
             relativeToChangelogFile: true
@@ -95,11 +108,13 @@ databaseChangeLog:
       labels: "HU-DB-003,ddl,indexes,device-management"
       comment: Partial UNIQUE on device_assignment(user_id) for vigente 1 user <-> 1 device (RN-DEV-01, RF-DEV-02/06)
       changes:
+        # Keeps the most recent current assignment per user, closes and audits older assignments, then enforces one current device per user.
         - sqlFile:
             path: 007_create_device_assignment_user_unique.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the partial unique index that enforces one current device assignment per user.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/007_drop_device_assignment_user_unique.sql
             relativeToChangelogFile: true
@@ -110,11 +125,13 @@ databaseChangeLog:
       labels: "HU-API-009,ddl,indexes,monitoring"
       comment: Indexes for monitoring push FKs (HU-API-009 AC-001/AC-003)
       changes:
+        # Adds lookup indexes for notification template and push-token user references.
         - sqlFile:
             path: 008_create_monitoring_push_indexes.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: drops the indexes introduced by the paired index changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/10_indexes/008_drop_monitoring_push_indexes.sql
             relativeToChangelogFile: true

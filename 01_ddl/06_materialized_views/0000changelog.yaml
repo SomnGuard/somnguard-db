@@ -1,3 +1,4 @@
+# Materialized analytics views that expose reusable event and metric aggregates.
 databaseChangeLog:
   - changeSet:
       id: 001-create-analytics-v-event-timeline
@@ -5,11 +6,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,materialized-views,analytics"
       comment: Creates the analytics.v_event_timeline materialized view
       changes:
+        # Builds an event timeline from event, device, catalog, and evidence data while excluding deleted events and devices.
         - sqlFile:
             path: 001_create_analytics_v_event_timeline.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the analytics materialized view created by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/06_materialized_views/001_drop_analytics_v_event_timeline.sql
             relativeToChangelogFile: true
@@ -20,11 +23,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,materialized-views,analytics"
       comment: Creates the analytics.v_metrics_daily materialized view
       changes:
+        # Aggregates daily event counts by Bogota date, device assignment, event type, and severity, including critical and high counts.
         - sqlFile:
             path: 002_create_analytics_v_metrics_daily.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the analytics materialized view created by the paired changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/06_materialized_views/002_drop_analytics_v_metrics_daily.sql
             relativeToChangelogFile: true

@@ -1,3 +1,4 @@
+# Custom database type changesets; this area is currently reserved.
 databaseChangeLog:
   # No custom types/DOMAINs required currently
   # Placeholder for future custom types if needed

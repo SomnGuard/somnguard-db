@@ -1,3 +1,4 @@
+# Master Liquibase entry point that assembles DDL, DML, access-control, transaction, and rollback changelogs.
 databaseChangeLog:
   - include:
       file: ../01_ddl/changelog.yaml

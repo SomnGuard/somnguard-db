@@ -1,3 +1,4 @@
+# Table definitions and their local indexes, each paired with a rollback script.
 databaseChangeLog:
   - changeSet:
       id: 001-create-security-user
@@ -5,11 +6,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.user table
       changes:
+        # Defines application accounts with authentication data, lockout state, lifecycle status, and active-record lookups.
         - sqlFile:
             path: 001_create_security_user.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/001_drop_security_user.sql
             relativeToChangelogFile: true
@@ -20,11 +23,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.role table
       changes:
+        # Defines named access roles that can be assigned to application users.
         - sqlFile:
             path: 002_create_security_role.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/002_drop_security_role.sql
             relativeToChangelogFile: true
@@ -35,11 +40,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.module table
       changes:
+        # Defines the security modules that group related application permissions.
         - sqlFile:
             path: 003_create_security_module.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/003_drop_security_module.sql
             relativeToChangelogFile: true
@@ -50,11 +57,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.feature table
       changes:
+        # Defines individual permission features within a security module.
         - sqlFile:
             path: 004_create_security_feature.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/004_drop_security_feature.sql
             relativeToChangelogFile: true
@@ -65,11 +74,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.role_feature table
       changes:
+        # Maps security roles to the permission features granted to them.
         - sqlFile:
             path: 005_create_security_role_feature.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/005_drop_security_role_feature.sql
             relativeToChangelogFile: true
@@ -80,11 +91,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.user_role table
       changes:
+        # Tracks user-to-role assignments, optional expiry, and active assignment uniqueness.
         - sqlFile:
             path: 006_create_security_user_role.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/006_drop_security_user_role.sql
             relativeToChangelogFile: true
@@ -95,11 +108,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.password_reset_request table
       changes:
+        # Tracks password reset token hashes, expiry, use state, and associated user lookups.
         - sqlFile:
             path: 007_create_security_password_reset_request.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/007_drop_security_password_reset_request.sql
             relativeToChangelogFile: true
@@ -110,11 +125,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.audit_login table
       changes:
+        # Records login outcomes and request metadata for authentication auditing.
         - sqlFile:
             path: 008_create_security_audit_login.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/008_drop_security_audit_login.sql
             relativeToChangelogFile: true
@@ -125,11 +142,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.event_category table
       changes:
+        # Defines event categories and their display ordering in the reference catalog.
         - sqlFile:
             path: 009_create_parameterization_event_category.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/009_drop_parameterization_event_category.sql
             relativeToChangelogFile: true
@@ -140,11 +159,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.severity table
       changes:
+        # Defines severity levels and their priority ranking.
         - sqlFile:
             path: 010_create_parameterization_severity.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/010_drop_parameterization_severity.sql
             relativeToChangelogFile: true
@@ -155,11 +176,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.media_type table
       changes:
+        # Defines supported evidence media types, MIME values, and file size limits.
         - sqlFile:
             path: 011_create_parameterization_media_type.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/011_drop_parameterization_media_type.sql
             relativeToChangelogFile: true
@@ -170,11 +193,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.sound_pattern table
       changes:
+        # Defines alert sound patterns and their playback parameters.
         - sqlFile:
             path: 012_create_parameterization_sound_pattern.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/012_drop_parameterization_sound_pattern.sql
             relativeToChangelogFile: true
@@ -185,11 +210,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.event_type table
       changes:
+        # Defines event types with category, default severity, sound, thresholds, and lifecycle state.
         - sqlFile:
             path: 013_create_parameterization_event_type.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/013_drop_parameterization_event_type.sql
             relativeToChangelogFile: true
@@ -200,11 +227,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.status_category table
       changes:
+        # Defines status categories with ordering and final-state metadata.
         - sqlFile:
             path: 014_create_parameterization_status_category.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/014_drop_parameterization_status_category.sql
             relativeToChangelogFile: true
@@ -215,11 +244,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.status table
       changes:
+        # Defines entity lifecycle statuses and marks initial and terminal states.
         - sqlFile:
             path: 015_create_parameterization_status.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/015_drop_parameterization_status.sql
             relativeToChangelogFile: true
@@ -230,11 +261,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,parameterization"
       comment: Creates the parameterization.status_transition table
       changes:
+        # Lists permitted status transitions and their optional role restrictions.
         - sqlFile:
             path: 016_create_parameterization_status_transition.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/016_drop_parameterization_status_transition.sql
             relativeToChangelogFile: true
@@ -245,11 +278,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,device-management"
       comment: Creates the device_management.device table
       changes:
+        # Stores device identity, credential hashes, connectivity timestamps, and lifecycle state.
         - sqlFile:
             path: 017_create_device_management_device.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/017_drop_device_management_device.sql
             relativeToChangelogFile: true
@@ -260,11 +295,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,device-management"
       comment: Creates the device_management.device_assignment table
       changes:
+        # Records device-to-user assignment history and enforces one current assignment per device.
         - sqlFile:
             path: 018_create_device_management_device_assignment.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/018_drop_device_management_device_assignment.sql
             relativeToChangelogFile: true
@@ -275,11 +312,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,device-management"
       comment: Creates the device_management.device_config table
       changes:
+        # Stores device configuration payloads and their current lifecycle state.
         - sqlFile:
             path: 019_create_device_management_device_config.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/019_drop_device_management_device_config.sql
             relativeToChangelogFile: true
@@ -290,11 +329,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,device-management"
       comment: Creates the device_management.device_config_history table
       changes:
+        # Stores historical snapshots of device configuration changes.
         - sqlFile:
             path: 020_create_device_management_device_config_history.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/020_drop_device_management_device_config_history.sql
             relativeToChangelogFile: true
@@ -305,11 +346,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,telemetry-service"
       comment: Creates the telemetry_service.event table
       changes:
+        # Stores telemetry events with classification, severity, lifecycle state, and occurrence metadata.
         - sqlFile:
             path: 021_create_telemetry_service_event.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/021_drop_telemetry_service_event.sql
             relativeToChangelogFile: true
@@ -320,11 +363,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,telemetry-service"
       comment: Creates the telemetry_service.evidence table
       changes:
+        # Stores media references and metadata associated with telemetry events.
         - sqlFile:
             path: 022_create_telemetry_service_evidence.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/022_drop_telemetry_service_evidence.sql
             relativeToChangelogFile: true
@@ -335,11 +380,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,telemetry-service"
       comment: Creates the telemetry_service.alert_log table
       changes:
+        # Records generated alerts and their triggering event, device, severity, and sound details.
         - sqlFile:
             path: 023_create_telemetry_service_alert_log.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/023_drop_telemetry_service_alert_log.sql
             relativeToChangelogFile: true
@@ -350,11 +397,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,monitoring"
       comment: Creates the monitoring.notification table
       changes:
+        # Tracks notification deliveries, channels, lifecycle state, and retry information.
         - sqlFile:
             path: 024_create_monitoring_notification.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/024_drop_monitoring_notification.sql
             relativeToChangelogFile: true
@@ -365,11 +414,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.user_status_audit table
       changes:
+        # Audits user status changes with prior and resulting values plus change context.
         - sqlFile:
             path: 025_create_security_user_status_audit.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/025_drop_security_user_status_audit.sql
             relativeToChangelogFile: true
@@ -380,11 +431,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,device-management"
       comment: Creates the device_management.device_status_audit table
       changes:
+        # Audits device status changes with prior and resulting values plus change context.
         - sqlFile:
             path: 026_create_device_management_device_status_audit.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/026_drop_device_management_device_status_audit.sql
             relativeToChangelogFile: true
@@ -395,11 +448,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,telemetry-service"
       comment: Creates the telemetry_service.event_status_audit table
       changes:
+        # Audits telemetry event status transitions and their change context.
         - sqlFile:
             path: 027_create_telemetry_service_event_status_audit.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/027_drop_telemetry_service_event_status_audit.sql
             relativeToChangelogFile: true
@@ -410,11 +465,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,device-management"
       comment: Creates the device_management.device_config_status_audit table
       changes:
+        # Audits device configuration status transitions and their change context.
         - sqlFile:
             path: 028_create_device_management_device_config_status_audit.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/028_drop_device_management_device_config_status_audit.sql
             relativeToChangelogFile: true
@@ -425,11 +482,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,monitoring"
       comment: Creates the monitoring.notification_status_audit table
       changes:
+        # Audits notification status transitions and their change context.
         - sqlFile:
             path: 029_create_monitoring_notification_status_audit.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/029_drop_monitoring_notification_status_audit.sql
             relativeToChangelogFile: true
@@ -440,11 +499,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.refresh_token table for HU-API-001 AC-002/003/004
       changes:
+        # Tracks refresh-token hashes, expiry, revocation, and token replacement links.
         - sqlFile:
             path: 030_create_security_refresh_token.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/030_drop_security_refresh_token.sql
             relativeToChangelogFile: true
@@ -455,11 +516,13 @@ databaseChangeLog:
       labels: "BD-01,ddl,tables,security"
       comment: Creates the security.email_verification table for HU-API-001 email verification
       changes:
+        # Tracks email verification token hashes, expiry, and one-time use state.
         - sqlFile:
             path: 031_create_security_email_verification.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/031_drop_security_email_verification.sql
             relativeToChangelogFile: true
@@ -470,11 +533,13 @@ databaseChangeLog:
       labels: "HU-DB-003,ddl,tables,device-management"
       comment: Creates the device_management.device_provisioning_token table for HU-DB-003 AC-001 (ADR-010, RF-DEV-10/11)
       changes:
+        # Tracks hashed provisioning tokens, expiry, revocation, usage limits, and claimed devices.
         - sqlFile:
             path: 032_create_device_provisioning_token.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/032_drop_device_provisioning_token.sql
             relativeToChangelogFile: true
@@ -485,11 +550,13 @@ databaseChangeLog:
       labels: "HU-DB-003,ddl,tables,device-management"
       comment: Creates the device_management.device_provisioning_audit table for HU-DB-003 AC-001 (ADR-010, RF-DEV-10)
       changes:
+        # Provides an append-only audit trail for provisioning token actions and device claims.
         - sqlFile:
             path: 033_create_device_provisioning_audit.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/033_drop_device_provisioning_audit.sql
             relativeToChangelogFile: true
@@ -500,11 +567,13 @@ databaseChangeLog:
       labels: "ADR-011,ddl,tables,parameterization"
       comment: Creates the parameterization.global_config singleton table for ADR-011 (RF-PAR-05/06, global version counter)
       changes:
+        # Stores the singleton global version counter; devices are stale when their applied version is lower.
         - sqlFile:
             path: 034_create_parameterization_global_config.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/034_drop_parameterization_global_config.sql
             relativeToChangelogFile: true
@@ -515,11 +584,13 @@ databaseChangeLog:
       labels: "ADR-011,ddl,tables,parameterization"
       comment: Creates the parameterization.global_config_history append-only table for ADR-011 (version snapshots)
       changes:
+        # Stores JSON snapshots keyed by global configuration version.
         - sqlFile:
             path: 035_create_parameterization_global_config_history.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/035_drop_parameterization_global_config_history.sql
             relativeToChangelogFile: true
@@ -530,11 +601,13 @@ databaseChangeLog:
       labels: "HU-API-009,ddl,tables,monitoring"
       comment: Creates monitoring.notification_template for HU-API-009 AC-002 (template per event_type+severity+channel)
       changes:
+        # Stores localized notification templates by event type, severity, and channel, with a denormalized severity lookup key.
         - sqlFile:
             path: 036_create_monitoring_notification_template.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/036_drop_monitoring_notification_template.sql
             relativeToChangelogFile: true
@@ -545,11 +618,13 @@ databaseChangeLog:
       labels: "HU-API-009,ddl,tables,monitoring"
       comment: Creates monitoring.device_token for HU-API-009 AC-002 push FCM/APNs (HU-APP-002 token registry)
       changes:
+        # Stores user-owned push tokens by platform and keeps current tokens unique across non-deleted rows.
         - sqlFile:
             path: 037_create_monitoring_device_token.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/037_drop_monitoring_device_token.sql
             relativeToChangelogFile: true
@@ -560,11 +635,13 @@ databaseChangeLog:
       labels: "HU-API-009,ddl,tables,monitoring"
       comment: Creates monitoring.user_notification_preference for HU-API-009 AC-004 (channels, quiet hours, min severity)
       changes:
+        # Stores per-user delivery channels, quiet hours, timezone, and minimum severity preference.
         - sqlFile:
             path: 038_create_monitoring_user_notification_preference.sql
             relativeToChangelogFile: true
             stripComments: false
       rollback:
+        # Rollback: removes the table and supporting indexes created by the paired DDL changeset.
         - sqlFile:
             path: ../../05_rollbacks/01_ddl/03_tables/038_drop_monitoring_user_notification_preference.sql
             relativeToChangelogFile: true

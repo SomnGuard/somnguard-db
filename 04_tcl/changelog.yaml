@@ -1,3 +1,4 @@
+# TCL entry point for transaction blocks and manual recovery operations.
 databaseChangeLog:
   - include:
       file: 00_transaction_blocks/0000changelog.yaml
