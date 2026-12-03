@@ -1,4 +1,4 @@
-# scripts/verify-rollback.ps1
+﻿# scripts/verify-rollback.ps1
 #
 # Verifica que:
 #   1. Liquibase valide el changelog.
@@ -63,13 +63,25 @@ function Invoke-ComposeCapture {
         [string[]]$Arguments
     )
 
-    $output = & docker compose `
-        --env-file $TMP_ENV `
-        -p $PROJECT `
-        @Arguments 2>&1
+    # Compose writes informational lifecycle messages to stderr, so capture them
+    # without letting the script's Stop preference treat them as exceptions.
+    $previousErrorActionPreference = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
 
-    if ($LASTEXITCODE -ne 0) {
-        throw "docker compose falló con código $LASTEXITCODE`n$output"
+    try {
+        $output = & docker compose `
+            --env-file $TMP_ENV `
+            -p $PROJECT `
+            @Arguments 2>&1
+
+        $composeExitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
+
+    if ($composeExitCode -ne 0) {
+        throw "docker compose falló con código $composeExitCode`n$output"
     }
 
     return ($output | Out-String).Trim()
