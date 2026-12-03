@@ -24,7 +24,10 @@ docker run --rm -d \
 
 ready=false
 for _ in $(seq 1 60); do
-  if docker exec "$container" pg_isready -U somnguard_backup_test -d somnguard_backup_test >/dev/null 2>&1; then
+  # pg_isready confirms the server accepts connections, not that this database exists.
+  if docker exec "$container" pg_isready -U somnguard_backup_test -d somnguard_backup_test >/dev/null 2>&1 \
+    && docker exec "$container" psql -v ON_ERROR_STOP=1 -U somnguard_backup_test \
+      -d somnguard_backup_test -c 'SELECT 1;' >/dev/null 2>&1; then
     ready=true
     break
   fi
