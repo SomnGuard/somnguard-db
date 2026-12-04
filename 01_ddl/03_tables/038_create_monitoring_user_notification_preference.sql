@@ -1,5 +1,5 @@
--- 038 - monitoring.user_notification_preference - preferencias por usuario HU-API-009 AC-004
--- Una fila por usuario (PK user_id). min_severity_code denormalizado: info|warning|high|critical.
+-- 038 - monitoring.user_notification_preference - per-user preferences HU-API-009 AC-004
+-- One row per user (PK user_id). min_severity_code is denormalized: info|warning|high|critical.
 CREATE TABLE IF NOT EXISTS monitoring.user_notification_preference (
     user_id            UUID PRIMARY KEY,
     push_enabled       BOOLEAN NOT NULL DEFAULT TRUE,

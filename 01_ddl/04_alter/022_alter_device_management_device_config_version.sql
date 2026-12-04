@@ -24,7 +24,7 @@ ALTER TABLE device_management.device
     CHECK (pending_config_update IN (TRUE, FALSE));
 
 -- Backfill explícito (las filas preexistentes toman 0/FALSE por el DEFAULT; se deja
--- constancia y se normalizan NULL residuales si la columna existía sin NOT NULL).
+-- audit trail and normalizes any residual NULL values if the column existed without NOT NULL).
 UPDATE device_management.device
 SET applied_config_version = 0
 WHERE applied_config_version IS NULL;

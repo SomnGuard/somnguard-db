@@ -79,7 +79,7 @@ echo "Project : $PROJECT"
 echo "Port    : $PORT"
 
 # -------------------------------------------------------------------
-# 1. Validar herramientas
+# 1. Validate tools
 # -------------------------------------------------------------------
 
 echo
@@ -228,7 +228,7 @@ compose run --rm liquibase rollback-count "$COUNT_BEFORE" \
 echo "[OK] rollback"
 
 # -------------------------------------------------------------------
-# 10. Comprobar que ya no quedan changesets desplegados
+# 10. Check that no changesets remain deployed
 # -------------------------------------------------------------------
 
 echo
@@ -269,7 +269,7 @@ compose run --rm liquibase update \
 echo "[OK] Re-update"
 
 # -------------------------------------------------------------------
-# 12. Verificar mismo número de changesets
+# 12. Verify the same number of changesets
 # -------------------------------------------------------------------
 
 echo

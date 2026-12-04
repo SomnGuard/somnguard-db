@@ -1,8 +1,8 @@
--- 007 - UNIQUE parcial 1 usuario ↔ 1 device vigente HU-DB-003 (RN-DEV-01, RF-DEV-02/06)
--- Espejo lado usuario de uq_device_assignment_active (lado device): un usuario solo puede tener
+-- 007 - partial UNIQUE index: one current device per user HU-DB-003 (RN-DEV-01, RF-DEV-02/06)
+-- User-side counterpart of uq_device_assignment_active (device side): a user may have only
 -- una asignación vigente. La API valida antes (409 con mensaje); el índice es red de seguridad.
 
--- Limpieza previa: filas creadas antes de la regla con N asignaciones vigentes por usuario.
+-- Cleanup before enforcing the rule: rows created before this rule with multiple current assignments per user.
 -- Se conserva la más reciente; las demás se cierran y sus devices vuelven a REGISTERED
 -- (claim liberado: el mismo claim_code re-sirve). Auditoría en device_status_audit.
 WITH ranked AS (

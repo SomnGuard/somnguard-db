@@ -45,7 +45,7 @@ VALUES
     (gen_random_uuid(), (SELECT id FROM security.module WHERE code = 'device_management'), 'device.config_write', 'Escribir config dispositivo', 'Gestionar configuración remota de dispositivo', NOW(), '00000000-0000-0000-0000-000000000000', NOW(), '00000000-0000-0000-0000-000000000000'),
     (gen_random_uuid(), (SELECT id FROM security.module WHERE code = 'device_management'), 'device.provision', 'Aprovisionar dispositivos', 'Crear tokens de aprovisionamiento (solo admin)', NOW(), '00000000-0000-0000-0000-000000000000', NOW(), '00000000-0000-0000-0000-000000000000'),
     (gen_random_uuid(), (SELECT id FROM security.module WHERE code = 'device_management'), 'device.claim', 'Reclamar dispositivos', 'Reclamar dispositivo con claim_code (admin+user)', NOW(), '00000000-0000-0000-0000-000000000000', NOW(), '00000000-0000-0000-0000-000000000000'),
-    -- Telemetry features (3, módulo 'telemetry')
+    -- Telemetry features (3, module 'telemetry')
     (gen_random_uuid(), (SELECT id FROM security.module WHERE code = 'telemetry'), 'event.read', 'Leer eventos', 'Consultar eventos y evidencias', NOW(), '00000000-0000-0000-0000-000000000000', NOW(), '00000000-0000-0000-0000-000000000000'),
     (gen_random_uuid(), (SELECT id FROM security.module WHERE code = 'telemetry'), 'event.ingest', 'Ingestar eventos', 'Ingesta de eventos desde dispositivo (API key)', NOW(), '00000000-0000-0000-0000-000000000000', NOW(), '00000000-0000-0000-0000-000000000000'),
     (gen_random_uuid(), (SELECT id FROM security.module WHERE code = 'telemetry'), 'alert.read', 'Leer alarmas', 'Ver histórico de alarmas', NOW(), '00000000-0000-0000-0000-000000000000', NOW(), '00000000-0000-0000-0000-000000000000'),
