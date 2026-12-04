@@ -47,6 +47,18 @@ compose() {
     "$@"
 }
 
+compose_no_path_conversion() {
+  local compose_env_file="$TMP_ENV"
+  if command -v cygpath >/dev/null 2>&1; then
+    compose_env_file="$(cygpath -w "$TMP_ENV")"
+  fi
+
+  MSYS_NO_PATHCONV=1 docker compose \
+    --env-file "$compose_env_file" \
+    -p "$PROJECT" \
+    "$@"
+}
+
 cleanup() {
   local rc=$?
 
@@ -296,6 +308,25 @@ if [[ "$COUNT_REAPPLY" != "$COUNT_BEFORE" ]]; then
 fi
 
 echo "[OK] Todos los changesets pudieron reaplicarse."
+
+# -------------------------------------------------------------------
+# 13. Medir contratos del esquema y comportamiento de una restricción
+# -------------------------------------------------------------------
+
+echo
+echo "=== 13. Ejecutando contratos de esquema en BD efímera ==="
+
+SCHEMA_CONTRACT_FILE="$(cygpath -w "$REPO_ROOT/tests/schema-contract.sql")"
+MSYS_NO_PATHCONV=1 docker cp "$SCHEMA_CONTRACT_FILE" "$PROJECT-postgres-1:/tmp/schema-contract.sql"
+compose_no_path_conversion exec -T postgres \
+  psql \
+    -v ON_ERROR_STOP=1 \
+    -U "$TEST_USER" \
+    -d "$TEST_DB" \
+    -f /tmp/schema-contract.sql \
+  2>&1 | tee -a "$EVIDENCE_LOG"
+
+echo "[OK] Contratos de esquema y restricción ejecutados."
 
 # -------------------------------------------------------------------
 # 13. Estado final
