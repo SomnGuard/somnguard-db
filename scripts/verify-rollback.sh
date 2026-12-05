@@ -316,7 +316,10 @@ echo "[OK] Todos los changesets pudieron reaplicarse."
 echo
 echo "=== 13. Ejecutando contratos de esquema en BD efímera ==="
 
-SCHEMA_CONTRACT_FILE="$(cygpath -w "$REPO_ROOT/tests/schema-contract.sql")"
+SCHEMA_CONTRACT_FILE="$REPO_ROOT/tests/schema-contract.sql"
+if command -v cygpath >/dev/null 2>&1; then
+  SCHEMA_CONTRACT_FILE="$(cygpath -w "$SCHEMA_CONTRACT_FILE")"
+fi
 MSYS_NO_PATHCONV=1 docker cp "$SCHEMA_CONTRACT_FILE" "$PROJECT-postgres-1:/tmp/schema-contract.sql"
 compose_no_path_conversion exec -T postgres \
   psql \
