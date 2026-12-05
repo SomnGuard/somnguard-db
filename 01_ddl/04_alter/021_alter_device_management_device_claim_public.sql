@@ -1,5 +1,5 @@
 -- 021 - ALTER device_management.device: claim_code público reutilizable HU-DB-003 (enmienda ADR-010, RF-DEV-12)
--- El claim deja de ser hash de un solo uso: columna claim_code en claro, permanente por device.
+-- Claim is no longer a single-use hash: claim_code is stored in clear text and remains permanent per device.
 -- Solo reclamable en REGISTERED (sin asignación activa); unassign lo libera (claimed_at NULL) y el
 -- mismo código vuelve a servir. claimed_at = NULL disponible / NOT NULL reclamado actualmente.
 ALTER TABLE device_management.device

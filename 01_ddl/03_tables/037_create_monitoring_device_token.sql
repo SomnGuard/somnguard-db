@@ -1,4 +1,4 @@
--- 037 - monitoring.device_token - tokens push FCM/APNs por usuario HU-API-009 AC-002 / HU-APP-002 AC-001
+-- 037 - monitoring.device_token - FCM/APNs push tokens per user HU-API-009 AC-002 / HU-APP-002 AC-001
 -- Sin REFERENCES (convención: FKs en 04_alter). Token único global, un registro activo por (user, token).
 CREATE TABLE IF NOT EXISTS monitoring.device_token (
     id          UUID PRIMARY KEY,
