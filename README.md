@@ -74,6 +74,8 @@ docker compose --env-file .env --profile tooling run --rm liquibase rollback-cou
 
 La prueba automática utiliza una **base de datos PostgreSQL efímera**, independiente de la base de datos configurada en `.env`. El script aplica las migraciones, ejecuta los rollbacks, vuelve a aplicar los changesets y valida el estado final.
 
+Después de reaplicar las migraciones, también ejecuta `tests/schema-contract.sql`: 38 comprobaciones dirigidas sobre esquemas, tablas, columnas, restricciones, relaciones, vistas materializadas e índices, más una comprobación de comportamiento para el rechazo de un número de serie vacío. La evidencia imprime `SCHEMA_CONTRACT_COVERAGE=38/38 (100.00 percent)` cuando todas las comprobaciones declaradas pasan. Esta cifra mide cobertura de esos contratos seleccionados; **no** es cobertura de líneas ni afirma cubrir toda la lógica SQL del repositorio.
+
 En Linux/macOS:
 
 ```bash

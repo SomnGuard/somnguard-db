@@ -389,6 +389,30 @@ try {
     Write-Host "[OK] Todos los changesets pudieron reaplicarse."
 
     # ----------------------------------------------------------------
+    # 13. Medir contratos del esquema y comportamiento de una restricción
+    # ----------------------------------------------------------------
+
+    Write-Host ""
+    Write-Host "=== 13. Ejecutando contratos de esquema en BD efímera ==="
+
+    $containerName = "${PROJECT}-postgres-1"
+    & docker cp (Join-Path $REPO_ROOT "tests/schema-contract.sql") "${containerName}:/tmp/schema-contract.sql"
+    if ($LASTEXITCODE -ne 0) {
+        throw "No se pudo copiar el archivo de contratos al contenedor PostgreSQL."
+    }
+
+    $output = Invoke-ComposeCapture @(
+        "exec", "-T", "postgres", "psql",
+        "-v", "ON_ERROR_STOP=1",
+        "-U", $TEST_USER,
+        "-d", $TEST_DB,
+        "-f", "/tmp/schema-contract.sql"
+    )
+    Add-Evidence $output
+    Write-Host $output
+    Write-Host "[OK] Contratos de esquema y restricción ejecutados."
+
+    # ----------------------------------------------------------------
     # 13. Estado final
     # ----------------------------------------------------------------
 
